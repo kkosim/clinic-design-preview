@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Оилаи Солим — клиника для детей и будущих мам</title>
+<meta name="description" content="Оилаи Солим — клиника для детей и будущих мам в Душанбе. Забота. Здоровье. Доверие.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F4EEE3; --sand:#E8DFCE; --ink:#1F2A24; --ink-2:#2A3831; --muted:#58604F;
+  --accent:#A8461F; --accent-lt:#E8946A; --line:rgba(31,42,36,.18); --line-lt:rgba(244,238,227,.22);
+  --serif:"Cormorant Garamond","Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Manrope","Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dark :focus-visible,.hero :focus-visible,.modal :focus-visible{outline-color:var(--accent-lt)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cap{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.serif{font-family:var(--serif)}
+em{font-style:italic}
+.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+
+/* progress */
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;z-index:90;will-change:transform}
+
+/* loader */
+.loader{position:fixed;inset:0;background:var(--ink);color:var(--ivory);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:transform 1s var(--ease)}
+.js .loader{display:flex}
+.loader.out{transform:translateY(-101%)}
+.loader .name{font-family:var(--serif);font-size:clamp(2.6rem,9vw,6rem);line-height:1;overflow:hidden}
+.loader .name span{display:block;animation:rise 1s var(--ease) both}
+.loader .cap{color:var(--accent-lt);animation:fade 1s .3s both}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:60;color:var(--ivory);transition:background-color .5s,color .5s,box-shadow .5s}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px var(--pad);transition:padding .5s var(--ease)}
+.hdr.solid{background:rgba(244,238,227,.94);color:var(--ink);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hdr.solid .hdr-in{padding-block:12px}
+.logo{font-family:var(--serif);font-size:1.6rem;font-weight:500;text-decoration:none;line-height:1;white-space:nowrap}
+.logo em{color:var(--accent-lt)}
+.hdr.solid .logo em{color:var(--accent)}
+.nav{display:none;gap:34px}
+.nav a{text-decoration:none;font-size:.9rem;position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.hdr-r{display:flex;align-items:center;gap:14px}
+.lang{display:flex;font-size:.75rem;letter-spacing:.12em;border:1px solid currentColor;border-radius:99px;padding:2px;opacity:.95}
+.lang button{padding:4px 10px;border-radius:99px;font-size:.75rem;letter-spacing:.1em}
+.lang button[aria-pressed=true]{background:var(--ivory);color:var(--ink)}
+.hdr.solid .lang button[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 26px;border-radius:99px;font-size:.88rem;font-weight:500;letter-spacing:.02em;text-decoration:none;border:1px solid currentColor;transition:background-color .4s,color .4s,border-color .4s;will-change:transform}
+.btn-fill{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-fill:hover{background:var(--ivory);color:var(--accent);border-color:var(--ivory)}
+.hdr .btn{padding:10px 20px;font-size:.82rem}
+.hdr .btn-h{display:none}
+@media(min-width:620px){.hdr .btn-h{display:inline-flex}}
+@media(min-width:960px){.nav{display:flex}}
+.menu-btn{width:40px;height:40px;display:grid;place-items:center}
+.menu-btn span{display:block;width:22px;height:1.5px;background:currentColor;box-shadow:0 7px 0 currentColor;transform:translateY(-4px)}
+@media(min-width:960px){.menu-btn{display:none}}
+.mnav{position:fixed;inset:0;background:var(--ink);color:var(--ivory);z-index:70;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:var(--pad);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav a{font-family:var(--serif);font-size:2.6rem;text-decoration:none;line-height:1.2}
+.mnav .x{position:absolute;top:22px;right:var(--pad);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;padding:10px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:var(--ivory);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:-6% 0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kb 24s ease-out both;transform-origin:50% 40%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,28,23,.62) 0%,rgba(20,28,23,.18) 32%,rgba(20,28,23,.55) 68%,rgba(20,28,23,.9) 100%)}
+.hero-c{position:relative;z-index:2;padding:130px var(--pad) 0}
+.hero .eyebrow{display:flex;gap:14px;align-items:center;margin-bottom:22px;color:#F1E5D2}
+.hero .eyebrow::before{content:"";width:40px;height:1px;background:var(--accent-lt)}
+.h1{font-family:var(--serif);font-weight:400;line-height:.92;letter-spacing:-.02em;font-size:clamp(3.4rem,17vw,5.6rem)}
+@media(min-width:760px){.h1{font-size:clamp(5rem,11vw,12rem)}}
+.h1 em{color:var(--accent-lt);font-weight:400}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block}
+.js .ln>span{transform:translateY(112%);transition:transform 1.3s var(--ease)}
+.js .ln.in>span{transform:none}
+.hero-sub{margin-top:26px;max-width:30ch;font-size:1.05rem;color:#F1E5D2}
+.hero-foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:flex-end;justify-content:space-between;margin:44px var(--pad) 0;padding:20px 0 64px;border-top:1px solid var(--line-lt);font-size:.88rem;color:#F1E5D2}
+.hero-foot div b{display:block;font-weight:500;color:#fff}
+.scroll{display:flex;align-items:center;gap:12px}
+.scroll i{display:block;width:1px;height:44px;background:rgba(244,238,227,.3);position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:var(--accent-lt);animation:sc 2.2s var(--ease) infinite}
+@keyframes sc{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+.hero-foot .scroll{display:none}
+@media(min-width:760px){.hero-foot .scroll{display:flex}}
+
+/* marquee */
+.marq{background:var(--ink);color:var(--ivory);overflow:hidden;padding:22px 0;border-top:1px solid var(--line-lt)}
+.marq-t{display:flex;width:max-content;animation:mq 42s linear infinite}
+.marq:hover .marq-t{animation-play-state:paused}
+.marq span{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.6rem);font-style:italic;white-space:nowrap;padding-right:.6em}
+.marq span::after{content:"✦";font-style:normal;font-size:.5em;color:var(--accent-lt);margin-left:.6em;vertical-align:.25em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:clamp(80px,12vw,170px) 0}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 30px;margin-bottom:clamp(36px,6vw,80px)}
+.num{color:var(--accent)}
+.dark .num{color:var(--accent-lt)}
+.h2{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.015em;font-size:clamp(2.8rem,8vw,6.4rem)}
+.h2 em{color:var(--accent)}
+.dark .h2 em{color:var(--accent-lt)}
+.rule{height:1px;background:var(--line);transform-origin:left}
+.js .rule{transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.js .rule.in{transform:none}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* directions */
+.dir{border-top:1px solid var(--line)}
+.dir-item{border-bottom:1px solid var(--line)}
+.dir-btn{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:clamp(22px,3.4vw,44px) 0;text-align:left}
+.dir-btn .t{font-family:var(--serif);font-size:clamp(1.9rem,6vw,4.8rem);line-height:1.05;transition:transform .6s var(--ease),color .4s}
+.dir-btn:hover .t{transform:translateX(14px);color:var(--accent)}
+.dir-btn .pl{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;position:relative;transition:transform .6s var(--ease),background-color .4s,border-color .4s}
+.dir-btn .pl::before,.dir-btn .pl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.dir-btn .pl::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.dir-btn[aria-expanded=true] .pl{background:var(--ink);color:var(--ivory);border-color:var(--ink);transform:rotate(180deg)}
+.dir-btn[aria-expanded=true] .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.dir-panel{padding:0 0 38px}
+.dir-panel[hidden]{display:none}
+.dir-panel .in-p{display:grid;gap:26px;animation:fadeUp .8s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.dir-panel ul li{padding:13px 0;border-top:1px solid var(--line);font-size:1.05rem;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.dir-panel ul li small{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.dir-panel figure{overflow:hidden;aspect-ratio:4/3}
+.dir-panel img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){
+  .dir-panel .in-p{grid-template-columns:1.1fr .9fr;gap:60px;padding-left:70px}
+  .dir-panel figure{aspect-ratio:5/4;max-height:420px}
+}
+.dir-note{margin-top:22px;color:var(--muted);font-size:.82rem}
+.peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/5;pointer-events:none;z-index:55;opacity:0;overflow:hidden;border-radius:2px;will-change:transform,opacity;transition:opacity .35s}
+.peek.on{opacity:1}
+.peek img{width:100%;height:100%;object-fit:cover}
+@media(hover:none),(pointer:coarse){.peek{display:none}}
+
+/* gallery */
+.gal{background:var(--sand);padding:0}
+.gal-head{padding:clamp(80px,12vw,150px) var(--pad) 40px;max-width:1600px;margin-inline:auto}
+.gal-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 90px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-card{flex:0 0 78%;scroll-snap-align:center;position:relative}
+.gal-card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--ink-2)}
+.gal-card img{width:100%;height:100%;object-fit:cover}
+.gal-card figcaption{display:flex;justify-content:space-between;padding-top:12px;font-size:.8rem;color:var(--muted)}
+@media(min-width:900px){
+  .gal.pin{height:340vh}
+  .gal.pin .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  .gal.pin .gal-head{padding-block:90px 24px;width:100%}
+  .gal.pin .gal-track{overflow:visible;scroll-snap-type:none;padding:0 var(--pad);width:max-content;will-change:transform;gap:28px}
+  .gal.pin .gal-card{flex:0 0 auto;width:calc(min(46vh,520px)*.8)}
+  .gal.pin .gal-card:nth-child(even){margin-top:6vh}
+  .gal.pin .gal-card .ph{aspect-ratio:4/5;height:min(46vh,520px);width:100%}
+  .gal.pin .gal-card img{will-change:transform}
+  .gal-prog{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;height:1px;background:var(--line)}
+  .gal-prog i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+}
+.gal-prog{display:none}
+@media(min-width:900px){.gal-prog{display:block}.gal:not(.pin) .gal-prog{display:none}}
+
+/* why */
+.why{display:grid;gap:0}
+.why-i{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;padding:clamp(28px,5vw,60px) 0;border-top:1px solid var(--line)}
+.why-i:last-child{border-bottom:1px solid var(--line)}
+.why-i .n{font-family:var(--serif);font-size:clamp(2rem,4vw,3.4rem);color:var(--accent);line-height:1;font-style:italic}
+.why-i h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,5.5vw,4rem);line-height:1.05;letter-spacing:-.01em}
+.why-i p{grid-column:2;color:var(--muted);max-width:52ch;font-size:1.02rem}
+@media(min-width:900px){
+  .why-i{grid-template-columns:120px 1.1fr 1fr;align-items:end}
+  .why-i p{grid-column:3}
+}
+
+/* doctors */
+.docs{background:var(--ivory)}
+.doc-list{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.doc-list::-webkit-scrollbar{display:none}
+.doc{flex:0 0 72%;scroll-snap-align:start}
+.doc .ph{aspect-ratio:611/670;overflow:hidden;background:var(--sand)}
+.doc img{width:100%;height:100%;object-fit:cover}
+.doc h3{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.1;margin-top:14px}
+.doc .sp{color:var(--accent);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:8px}
+.doc p{font-size:.92rem;color:var(--muted);margin-top:6px}
+@media(min-width:900px){
+  .doc-list{display:block;overflow:visible;margin:0;padding:0;border-top:1px solid var(--line)}
+  .doc{display:grid;grid-template-columns:70px 1.4fr 1fr 1.2fr;align-items:baseline;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .6s var(--ease),color .4s;cursor:default}
+  .doc .ph{display:none}
+  .doc::before{content:attr(data-n);font-size:.72rem;letter-spacing:.18em;color:var(--accent)}
+  .doc h3{order:0;margin:0;font-size:clamp(2rem,3.6vw,3.2rem);transition:transform .6s var(--ease)}
+  .doc .sp{order:1;margin:0}
+  .doc p{order:2;margin:0}
+  .doc:hover,.doc:focus-within{padding-left:18px}
+  .doc:hover h3,.doc:focus-within h3{color:var(--accent)}
+}
+.doc-peek{display:none}
+@media(min-width:900px){
+  .doc-peek{display:block;position:fixed;left:0;top:0;width:250px;aspect-ratio:611/670;z-index:55;pointer-events:none;opacity:0;overflow:hidden;transition:opacity .35s;will-change:transform,opacity}
+  .doc-peek.on{opacity:1}
+  .doc-peek img{width:100%;height:100%;object-fit:cover}
+}
+@media(hover:none){.doc-peek{display:none!important}}
+.doc:focus-visible{outline-offset:-3px}
+
+/* quotes */
+.dark{background:var(--ink);color:var(--ivory)}
+.q{min-height:78vh;display:flex;flex-direction:column;justify-content:center}
+.q-stage{display:grid;position:relative}
+.q-slide{grid-area:1/1;opacity:1}
+.js .q-slide{opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease),visibility .9s}
+.js .q-slide.on{opacity:1;visibility:visible;transform:none}
+.q-slide blockquote{font-family:var(--serif);font-size:clamp(1.9rem,5.2vw,4.4rem);line-height:1.12;letter-spacing:-.01em;max-width:22ch}
+.q-slide blockquote::before{content:"“";display:block;font-size:2.2em;line-height:.6;color:var(--accent-lt);height:.45em}
+@media(min-width:900px){.q-slide blockquote{max-width:26ch}}
+.q-slide cite{display:block;margin-top:30px;font-style:normal;color:var(--accent-lt)}
+.q-ctl{display:flex;align-items:center;gap:16px;margin-top:50px;padding-top:24px;border-top:1px solid var(--line-lt)}
+.q-ctl button{width:50px;height:50px;border:1px solid var(--line-lt);border-radius:50%;display:grid;place-items:center;font-size:1.1rem;transition:background-color .3s,color .3s}
+.q-ctl button:hover{background:var(--ivory);color:var(--ink)}
+.q-count{margin-left:auto;font-family:var(--serif);font-size:1.3rem;color:#CFC8BA}
+.q-bar{flex:1;max-width:200px;height:1px;background:var(--line-lt);position:relative;overflow:hidden}
+.q-bar i{position:absolute;inset:0;background:var(--accent-lt);transform:scaleX(0);transform-origin:left}
+.q-bar i.run{animation:bar 7s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+
+/* contacts */
+.contact{background:var(--ink-2);color:var(--ivory);overflow:hidden}
+.big{font-family:var(--serif);font-weight:400;line-height:.9;letter-spacing:-.03em;font-size:clamp(3.6rem,18vw,17vw);display:inline-block;text-decoration:none;color:var(--ivory);transition:color .5s;will-change:transform}
+@media(min-width:760px){.big{font-size:clamp(7rem,17vw,19rem)}}
+.big em{color:var(--accent-lt)}
+.big:hover{color:var(--accent-lt)}
+.c-grid{display:grid;gap:36px;margin-top:clamp(44px,7vw,90px);padding-top:34px;border-top:1px solid var(--line-lt)}
+@media(min-width:760px){.c-grid{grid-template-columns:repeat(3,1fr);gap:50px}}
+.c-grid .cap{color:var(--accent-lt);display:block;margin-bottom:12px}
+.c-grid p,.c-grid a.tel{font-size:1.1rem}
+.c-grid a.tel{font-family:var(--serif);font-size:1.9rem;text-decoration:none;line-height:1.1}
+.soc{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.soc .btn:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+footer{padding:34px var(--pad) 70px;background:var(--ink-2);color:#BDB8AB;font-size:.8rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line-lt)}
+
+/* badge */
+.badge{position:fixed;right:12px;bottom:12px;z-index:85;background:var(--ivory);color:var(--ink);font-size:.7rem;letter-spacing:.06em;padding:6px 12px;border-radius:99px;box-shadow:0 2px 14px rgba(0,0,0,.22);border:1px solid var(--line)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(20,28,23,.7);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.modal.open{opacity:1;visibility:visible}
+.m-card{background:var(--ivory);color:var(--ink);width:100%;max-width:520px;max-height:94vh;overflow:auto;padding:clamp(24px,5vw,44px);position:relative;transform:translateY(30px);transition:transform .6s var(--ease)}
+.modal.open .m-card{transform:none}
+.m-card h2{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1;margin:8px 0 22px}
+.m-x{position:absolute;right:14px;top:12px;width:44px;height:44px;font-size:1.5rem;line-height:1}
+.fld{display:block;margin-bottom:18px}
+.fld span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fld input,.fld select{width:100%;font:inherit;padding:12px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:0}
+.fld input:focus,.fld select:focus{outline:none;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:.85rem;margin:6px 0 22px;color:var(--muted)}
+.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.m-card .btn-fill{width:100%;padding:16px}
+.m-card .btn-fill:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.m-note{display:none;margin-top:18px;padding:14px 16px;background:var(--sand);border-left:3px solid var(--accent);font-size:.92rem}
+.m-note.show{display:block}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--accent-lt);border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:opacity .3s,width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background-color .3s;mix-blend-mode:normal;will-change:transform}
+.cur.on{opacity:1}
+.cur.big2{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(232,148,106,.18)}
+@media(pointer:fine){.cur-on,.cur-on a,.cur-on button{cursor:none}}
+
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .loader{display:none}
+  .js .ln>span,.js .rv,.js .rule{transform:none!important;opacity:1!important}
+  .hero-bg img{transform:none}
+  .marq{overflow-x:auto}
+  .js .q-slide{opacity:1;visibility:visible;transform:none}
+  .js .q-slide:not(.on){display:none}
+  .cur{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="name"><span>Оилаи <em>Солим</em></span></div>
+  <div class="cap">Душанбе</div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#top" aria-label="Оилаи Солим — на главную">Оилаи <em>Солим</em></a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#directions">Направления</a>
+      <a href="#doctors">Врачи</a>
+      <a href="#clinic">Клиника</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" role="group" aria-label="Язык">
+        <button type="button" aria-pressed="true">RU</button>
+        <button type="button" aria-pressed="false" lang="tg">ТҶ</button>
+      </div>
+      <button class="btn btn-fill btn-h mag" type="button" data-open>Записаться</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <button class="x" type="button" id="mnavX">Закрыть ✕</button>
+  <a href="#directions">Направления</a>
+  <a href="#doctors">Врачи</a>
+  <a href="#clinic">Клиника</a>
+  <a href="#contacts">Контакты</a>
+  <button class="btn btn-fill" type="button" data-open style="align-self:flex-start;margin-top:20px">Записаться</button>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"><img src="assets/clinic-2.jpg" alt="Ресепшн клиники Оилаи Солим: белая стойка с деревом и арка на стене"></div>
+  <div class="hero-c">
+    <div class="eyebrow cap">Клиника для детей и будущих мам · Душанбе</div>
+    <h1 class="h1" aria-label="Забота. Здоровье. Доверие.">
+      <span class="ln" aria-hidden="true"><span>Забота.</span></span>
+      <span class="ln" aria-hidden="true"><span>Здоровье.</span></span>
+      <span class="ln" aria-hidden="true"><span><em>Доверие.</em></span></span>
+    </h1>
+    <p class="hero-sub">Оилаи Солим — врачи, диагностика и лаборатория в одном здании.</p>
+  </div>
+  <div class="hero-foot">
+    <div><span class="cap" style="color:var(--accent-lt)">Адрес</span><b>г. Душанбе, проспект Нусратулло Махсума, 76/3</b></div>
+    <div><span class="cap" style="color:var(--accent-lt)">Часы работы</span><b>Пн–Пт 08:00–17:00 · Сб 08:00–12:00</b></div>
+    <a class="scroll cap" href="#directions" style="text-decoration:none">Листайте <i></i></a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq" aria-hidden="true">
+  <div class="marq-t">
+    <div style="display:flex"><span>Педиатр</span><span>Детский массаж</span><span>ЛФК</span><span>Гинеколог</span><span>Невролог</span><span>Массаж</span><span>УЗИ брюшной полости</span><span>УЗИ сердца</span><span>Анализы крови</span></div>
+    <div style="display:flex"><span>Педиатр</span><span>Детский массаж</span><span>ЛФК</span><span>Гинеколог</span><span>Невролог</span><span>Массаж</span><span>УЗИ брюшной полости</span><span>УЗИ сердца</span><span>Анализы крови</span></div>
+  </div>
+</div>
+
+<!-- 01 DIRECTIONS -->
+<section class="sec" id="directions">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="cap num">01</span><h2 class="h2">Направ<em>ления</em></h2></div>
+    <div class="dir" id="dir">
+      <div class="dir-item">
+        <button class="dir-btn" type="button" aria-expanded="true" aria-controls="p1" id="b1" data-img="assets/clinic-3.jpg">
+          <span class="cap num">I</span><span class="t">Детям</span><span class="pl" aria-hidden="true"></span>
+        </button>
+        <div class="dir-panel" id="p1" role="region" aria-labelledby="b1">
+          <div class="in-p">
+            <ul><li>Педиатр <small>цена — по запросу</small></li><li>Детский массаж <small>цена — по запросу</small></li><li>ЛФК <small>цена — по запросу</small></li></ul>
+            <figure><img src="assets/clinic-3.jpg" alt="Детская зона: стена из конструктора, светильники-самолёты и облака" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+      <div class="dir-item">
+        <button class="dir-btn" type="button" aria-expanded="false" aria-controls="p2" id="b2" data-img="assets/clinic-5.jpg">
+          <span class="cap num">II</span><span class="t">Будущим мамам и взрослым</span><span class="pl" aria-hidden="true"></span>
+        </button>
+        <div class="dir-panel" id="p2" role="region" aria-labelledby="b2" hidden>
+          <div class="in-p">
+            <ul><li>Гинеколог <small>цена — по запросу</small></li><li>Невролог <small>цена — по запросу</small></li><li>Массаж <small>цена — по запросу</small></li></ul>
+            <figure><img src="assets/clinic-5.jpg" alt="Кабинет врача: стол, кресло и розовая кушетка" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+      <div class="dir-item">
+        <button class="dir-btn" type="button" aria-expanded="false" aria-controls="p3" id="b3" data-img="assets/clinic-1.jpg">
+          <span class="cap num">III</span><span class="t">Диагностика</span><span class="pl" aria-hidden="true"></span>
+        </button>
+        <div class="dir-panel" id="p3" role="region" aria-labelledby="b3" hidden>
+          <div class="in-p">
+            <ul><li>УЗИ брюшной полости <small>цена — по запросу</small></li><li>УЗИ сердца <small>цена — по запросу</small></li><li>Общий анализ крови <small>цена — по запросу</small></li><li>Биохимический анализ крови <small>цена — по запросу</small></li></ul>
+            <figure><img src="assets/clinic-1.jpg" alt="Коридор клиники: голубая стена, оранжевый жираф и диваны" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="dir-note">Стоимость услуг уточняйте по запросу.</p>
+  </div>
+</section>
+
+<!-- 02 CLINIC GALLERY -->
+<section class="gal pin" id="clinic" aria-label="Клиника">
+  <div class="stick" id="stick">
+    <div class="gal-head">
+      <div class="sec-h" style="margin-bottom:0"><span class="cap num">02</span><h2 class="h2">Нет ощущения <em>больницы</em></h2></div>
+    </div>
+    <div class="gal-track" id="galTrack">
+      <figure class="gal-card"><div class="ph"><img src="assets/clinic-1.jpg" alt="Коридор с голубой стеной, терраццо-полом и оранжевым жирафом" loading="lazy"></div><figcaption><span>Коридор</span><span>01</span></figcaption></figure>
+      <figure class="gal-card"><div class="ph"><img src="assets/clinic-3.jpg" alt="Детская зона со стеной из конструктора и светильниками-самолётами" loading="lazy"></div><figcaption><span>Детская зона</span><span>02</span></figcaption></figure>
+      <figure class="gal-card"><div class="ph"><img src="assets/clinic-4.jpg" alt="Оранжевый жираф у белой стены с конструктором" loading="lazy"></div><figcaption><span>Холл</span><span>03</span></figcaption></figure>
+      <figure class="gal-card"><div class="ph"><img src="assets/clinic-5.jpg" alt="Кабинет с розовой кушеткой" loading="lazy"></div><figcaption><span>Кабинет</span><span>04</span></figcaption></figure>
+      <figure class="gal-card"><div class="ph"><img src="assets/clinic-6.jpg" alt="Интерьер клиники" loading="lazy"></div><figcaption><span>Интерьер</span><span>05</span></figcaption></figure>
+      <figure class="gal-card"><div class="ph"><img src="assets/clinic-7.jpg" alt="Интерьер клиники" loading="lazy"></div><figcaption><span>Интерьер</span><span>06</span></figcaption></figure>
+      <figure class="gal-card"><div class="ph"><img src="assets/clinic-8.jpg" alt="Интерьер клиники" loading="lazy"></div><figcaption><span>Интерьер</span><span>07</span></figcaption></figure>
+    </div>
+    <div class="gal-prog" aria-hidden="true"><i id="galBar"></i></div>
+  </div>
+</section>
+
+<!-- 03 WHY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="cap num">03</span><h2 class="h2">Почему нам <em>доверяют</em></h2></div>
+    <div class="why">
+      <div class="why-i rv"><span class="n">01</span><h3>УЗИ и анализы в одном месте</h3><p>Врачи, диагностика и лаборатория в одном здании, без разъездов и очередей.</p></div>
+      <div class="why-i rv"><span class="n">02</span><h3>Стерильно и безопасно</h3><p>Одноразовые материалы и правила безопасности на каждом этапе.</p></div>
+      <div class="why-i rv"><span class="n">03</span><h3>Запись в одно сообщение</h3><p>Напишите в WhatsApp, подберём время и специалиста.</p></div>
+      <div class="why-i rv"><span class="n">04</span><h3>Бережный подход к детям</h3><p>Медсёстры аккуратно берут кровь даже у малышей.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DOCTORS -->
+<section class="sec docs" id="doctors" style="padding-top:0">
+  <div class="wrap">
+    <div class="rule rv" style="margin-bottom:clamp(60px,9vw,120px)"></div>
+    <div class="sec-h rv"><span class="cap num">04</span><h2 class="h2">Наши <em>врачи</em></h2></div>
+    <ul class="doc-list" id="docList">
+      <li class="doc" data-n="01" data-img="assets/vrach-6.jpg" tabindex="0"><div class="ph"><img src="assets/vrach-6.jpg" alt="Негматова Навбахор Хикматовна, директор, главный невролог-эпилептолог" loading="lazy"></div><h3>Негматова Навбахор Хикматовна</h3><div class="sp">Директор · главный невролог-эпилептолог</div><p>Более 10 лет практики в неврологии</p></li>
+      <li class="doc" data-n="02" data-img="assets/image-109.jpg" tabindex="0"><div class="ph"><img src="assets/image-109.jpg" alt="Шаропова Таджиниссо Аюбовна, педиатр, терапевт" loading="lazy"></div><h3>Шаропова Таджиниссо Аюбовна</h3><div class="sp">Педиатр · терапевт</div><p>Таджикский государственный медицинский университет им. Абуали ибни Сино</p></li>
+      <li class="doc" data-n="03" data-img="assets/img_9811-1.jpg" tabindex="0"><div class="ph"><img src="assets/img_9811-1.jpg" alt="Курбанова Ёсуман Сайбилоловна, педиатр" loading="lazy"></div><h3>Курбанова Ёсуман Сайбилоловна</h3><div class="sp">Педиатр</div><p>Переподготовка по УЗИ, научный сотрудник института педиатрии</p></li>
+      <li class="doc" data-n="04" data-img="assets/vrach-7-1.jpg" tabindex="0"><div class="ph"><img src="assets/vrach-7-1.jpg" alt="Мирзокандова Амонсултон, педиатр" loading="lazy"></div><h3>Мирзокандова Амонсултон</h3><div class="sp">Педиатр</div><p>Внимательность к деталям и забота о каждом ребёнке</p></li>
+      <li class="doc" data-n="05" data-img="assets/vrach-4.jpg" tabindex="0"><div class="ph"><img src="assets/vrach-4.jpg" alt="Кобилова Рухшона, специалист по массажу" loading="lazy"></div><h3>Кобилова Рухшона</h3><div class="sp">Специалист по массажу</div><p>Войта-терапия и Бобат-терапия</p></li>
+      <li class="doc" data-n="06" data-img="assets/vrach-5.jpg" tabindex="0"><div class="ph"><img src="assets/vrach-5.jpg" alt="Катабекова Садбарг, акушер-гинеколог" loading="lazy"></div><h3>Катабекова Садбарг</h3><div class="sp">Акушер-гинеколог</div><p>Врач первой категории</p></li>
+      <li class="doc" data-n="07" data-img="assets/vrach-2.jpg" tabindex="0"><div class="ph"><img src="assets/vrach-2.jpg" alt="Раджабова Басонат, акушер-гинеколог, врач УЗИ" loading="lazy"></div><h3>Раджабова Басонат</h3><div class="sp">Акушер-гинеколог · врач УЗИ</div><p>УЗИ взрослым и детям, нейросонография</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 05 REVIEWS -->
+<section class="sec dark" id="reviews" aria-roledescription="карусель" aria-label="Отзывы">
+  <div class="wrap q">
+    <div class="sec-h"><span class="cap num">05</span><span class="cap" style="color:#CFC8BA">Отзывы</span></div>
+    <div class="q-stage" id="qStage" aria-live="off">
+      <figure class="q-slide on"><blockquote>Сама клиника в удобной локации, стильный дизайн, нет ощущения больницы, есть детская зона.</blockquote><cite class="cap">Гулрухсор Хамидова</cite></figure>
+      <figure class="q-slide"><blockquote>Делали УЗИ ребёнку и сразу получили пояснения по результатам. Всё показали, объяснили, где норма, а где нужно наблюдать.</blockquote><cite class="cap">Зебунисо</cite></figure>
+      <figure class="q-slide"><blockquote>Наблюдаюсь по беременности. Очень бережный подход, без давления, всё по делу. Чувствую себя уверенно.</blockquote><cite class="cap">Zulaykho Karimova</cite></figure>
+      <figure class="q-slide"><blockquote>Ребёнок не боялся, а это для нас главное.</blockquote><cite class="cap">Мавҷуда Раҳимова</cite></figure>
+    </div>
+    <div class="q-ctl">
+      <button type="button" id="qPrev" aria-label="Предыдущий отзыв">←</button>
+      <button type="button" id="qNext" aria-label="Следующий отзыв">→</button>
+      <div class="q-bar" aria-hidden="true"><i id="qBar"></i></div>
+      <div class="q-count" id="qCount" aria-hidden="true">01 / 04</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CONTACTS -->
+<section class="sec contact" id="contacts">
+  <div class="wrap">
+    <div class="sec-h"><span class="cap num">06</span><span class="cap" style="color:#CFC8BA">Контакты</span></div>
+    <button class="big mag" type="button" data-open aria-label="Записаться"><span class="ln"><span>Записа<em>ться</em></span></span></button>
+    <div class="c-grid">
+      <div><span class="cap">Адрес</span><p>г. Душанбе,<br>проспект Нусратулло Махсума, 76/3</p></div>
+      <div><span class="cap">Часы работы</span><p>Пн–Пт 08:00–17:00<br>Сб 08:00–12:00</p></div>
+      <div><span class="cap">Телефон</span><a class="tel" href="tel:+992758201010">+992 75 820 1010</a></div>
+    </div>
+    <div class="soc">
+      <a class="btn mag" href="https://wa.me/992750201010" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn mag" href="https://t.me/oilaisolim" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn mag" href="https://instagram.com/oilaisolim.tj" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>Оилаи Солим · Клиника для детей и будущих мам · Душанбе</span><span>Забота. Здоровье. Доверие.</span></footer>
+
+<div class="badge">Черновик · концепция C</div>
+<div class="peek" id="peek" aria-hidden="true"><img alt="" src="assets/clinic-3.jpg"></div>
+<div class="doc-peek" id="docPeek" aria-hidden="true"><img alt="" src="assets/vrach-6.jpg"></div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="m-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="m-x" type="button" id="mClose" aria-label="Закрыть">×</button>
+    <span class="cap num">Запись на приём</span>
+    <h2 id="mTitle">Записаться</h2>
+    <form id="form" novalidate>
+      <label class="fld"><span>Имя</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="fld"><span>Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="+992" required></label>
+      <label class="fld"><span>Направление</span>
+        <select name="dir"><option>Детям</option><option>Будущим мамам и взрослым</option><option>Диагностика</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" name="agree" required><span>Согласен(на) на обработку персональных данных</span></label>
+      <button class="btn btn-fill" type="submit">Отправить заявку</button>
+      <p class="m-note" id="mNote" role="status">Это макет — заявка не отправлена.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var doc=document, root=doc.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia('(pointer: fine)').matches;
+  var wide=function(){return window.innerWidth>=900};
+  function $(s,c){return (c||doc).querySelector(s)}
+  function $$(s,c){return Array.prototype.slice.call((c||doc).querySelectorAll(s))}
+
+  /* loader + hero lines */
+  var loader=$('#loader');
+  function startHero(){
+    $$('.hero .ln').forEach(function(l,i){setTimeout(function(){l.classList.add('in')},i*160)});
+  }
+  if(reduce||!loader){ if(loader)loader.style.display='none'; startHero(); }
+  else{
+    setTimeout(function(){loader.classList.add('out');startHero();setTimeout(function(){loader.style.display='none'},1100)},1300);
+  }
+
+  /* reveal on scroll */
+  var targets=$$('.rv,.rule,.contact .ln');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    targets.forEach(function(t,i){io.observe(t)});
+    $$('.why-i').forEach(function(t,i){t.style.setProperty('--d',(i%2*.05)+'s')});
+  } else targets.forEach(function(t){t.classList.add('in')});
+  /* подстраховка: если наблюдатель не сработал, показываем блоки по скроллу */
+  function sweep(){var h=window.innerHeight*.95;targets.forEach(function(t){if(!t.classList.contains('in')&&t.getBoundingClientRect().top<h)t.classList.add('in')})}
+  window.addEventListener('scroll',sweep,{passive:true});window.addEventListener('load',sweep);
+
+  /* scroll: progress, header, parallax, gallery */
+  var progress=$('#progress'), hdr=$('#hdr'), heroBg=$('#heroBg'), hero=$('.hero');
+  var gal=$('#clinic'), track=$('#galTrack'), galBar=$('#galBar'), galImgs=$$('img',track);
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    var y=window.pageYOffset, H=root.scrollHeight-window.innerHeight;
+    progress.style.transform='scaleX('+(H>0?y/H:0)+')';
+    hdr.classList.toggle('solid',y>60);
+    if(!reduce && y<hero.offsetHeight){heroBg.style.transform='translate3d(0,'+(y*.18).toFixed(1)+'px,0)'}
+    if(wide() && gal.classList.contains('pin')){
+      var r=gal.getBoundingClientRect(), total=gal.offsetHeight-window.innerHeight;
+      var p=Math.min(1,Math.max(0,-r.top/total));
+      var dist=track.scrollWidth-window.innerWidth+0;
+      track.style.transform='translate3d('+(-p*Math.max(0,dist)).toFixed(1)+'px,0,0)';
+      galBar.style.transform='scaleX('+p+')';
+      if(!reduce){galImgs.forEach(function(im,i){im.style.transform='scale(1.12) translate3d('+((p*2-i*.18)*-14).toFixed(1)+'px,0,0)'})}
+    } else {track.style.transform='';galBar.style.transform=''; galImgs.forEach(function(im){im.style.transform=''})}
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  window.addEventListener('scroll',req,{passive:true});
+  window.addEventListener('resize',req);
+  frame();
+  if(reduce){gal.classList.remove('pin')}
+
+  /* mobile menu */
+  var mnav=$('#mnav'), mb=$('#menuBtn');
+  function menu(o){mnav.classList.toggle('open',o);mnav.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);doc.body.style.overflow=o?'hidden':''}
+  mb.addEventListener('click',function(){menu(true)});
+  $('#mnavX').addEventListener('click',function(){menu(false)});
+  $$('a',mnav).forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+
+  /* lang toggle (visual only) */
+  $$('.lang button').forEach(function(b){b.addEventListener('click',function(){
+    $$('.lang button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  })});
+
+  /* accordion */
+  var btns=$$('.dir-btn');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var open=b.getAttribute('aria-expanded')==='true';
+    btns.forEach(function(x){x.setAttribute('aria-expanded','false');$('#'+x.getAttribute('aria-controls')).hidden=true});
+    if(!open){b.setAttribute('aria-expanded','true');$('#'+b.getAttribute('aria-controls')).hidden=false}
+  })});
+
+  /* hover previews */
+  var peek=$('#peek'), peekImg=$('img',peek), dpeek=$('#docPeek'), dpeekImg=$('img',dpeek);
+  var mx=0,my=0,px=0,py=0,dx=0,dy=0,cx=0,cy=0, peekOn=false, dpeekOn=false;
+  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY});
+  if(fine && !reduce){
+    btns.forEach(function(b){
+      b.addEventListener('mouseenter',function(){peekImg.src=b.getAttribute('data-img');peekOn=true;peek.classList.add('on')});
+      b.addEventListener('mouseleave',function(){peekOn=false;peek.classList.remove('on')});
+    });
+    $$('.doc').forEach(function(d){
+      d.addEventListener('mouseenter',function(){dpeekImg.src=d.getAttribute('data-img');dpeekOn=true;dpeek.classList.add('on')});
+      d.addEventListener('mouseleave',function(){dpeekOn=false;dpeek.classList.remove('on')});
+      d.addEventListener('focus',function(){
+        var r=d.getBoundingClientRect();mx=window.innerWidth*.72;my=r.top+r.height/2;
+        dpeekImg.src=d.getAttribute('data-img');dpeek.classList.add('on');dpeekOn=true});
+      d.addEventListener('blur',function(){dpeekOn=false;dpeek.classList.remove('on')});
+    });
+  }
+
+  /* custom cursor */
+  var cur=$('#cur');
+  if(fine && !reduce){
+    doc.body.classList.add('cur-on');
+    window.addEventListener('mousemove',function(){cur.classList.add('on')},{once:true});
+    $$('a,button,.doc,input,select').forEach(function(el){
+      el.addEventListener('mouseenter',function(){cur.classList.add('big2')});
+      el.addEventListener('mouseleave',function(){cur.classList.remove('big2')});
+    });
+    doc.addEventListener('mouseleave',function(){cur.classList.remove('on')});
+  }
+  function loop(){
+    cx+=(mx-cx)*.22;cy+=(my-cy)*.22;
+    if(fine&&!reduce){cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)'}
+    if(peekOn){px+=(mx+30-px)*.12;py+=(my-130-py)*.12;peek.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0) rotate(-3deg)'}
+    if(dpeekOn){dx+=(Math.min(mx+40,window.innerWidth-300)-dx)*.12;dy+=(my-140-dy)*.12;dpeek.style.transform='translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,0) rotate(2deg)'}
+    requestAnimationFrame(loop);
+  }
+  if(fine&&!reduce)requestAnimationFrame(loop);
+
+  /* magnetic buttons */
+  if(fine && !reduce){
+    $$('.mag').forEach(function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect(), k=el.classList.contains('big')?.08:.3;
+        var x=(e.clientX-r.left-r.width/2)*k, y=(e.clientY-r.top-r.height/2)*k;
+        el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+      });
+      el.addEventListener('mouseleave',function(){el.style.transition='transform .6s cubic-bezier(.2,.7,.1,1), background-color .4s, color .4s';el.style.transform='';setTimeout(function(){el.style.transition=''},600)});
+    });
+  }
+
+  /* quotes */
+  var slides=$$('.q-slide'), qi=0, qbar=$('#qBar'), qcount=$('#qCount'), timer=null, paused=false;
+  function show(n){
+    qi=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){s.classList.toggle('on',i===qi)});
+    qcount.textContent='0'+(qi+1)+' / 0'+slides.length;
+    qbar.classList.remove('run');void qbar.offsetWidth;
+    if(!reduce)qbar.classList.add('run');
+    clearTimeout(timer);
+    if(!reduce)timer=setTimeout(function(){if(paused){show(qi)}else show(qi+1)},7000);
+  }
+  $('#qPrev').addEventListener('click',function(){show(qi-1)});
+  $('#qNext').addEventListener('click',function(){show(qi+1)});
+  var qs=$('#reviews');
+  qs.addEventListener('mouseenter',function(){paused=true});
+  qs.addEventListener('mouseleave',function(){paused=false});
+  show(0);
+
+  /* modal */
+  var modal=$('#modal'), lastFocus=null, note=$('#mNote'), form=$('#form');
+  function openM(){
+    lastFocus=doc.activeElement;menu(false);
+    modal.classList.add('open');modal.setAttribute('aria-hidden','false');doc.body.style.overflow='hidden';
+    note.classList.remove('show');
+    setTimeout(function(){$('input',form).focus()},200);
+  }
+  function closeM(){
+    modal.classList.remove('open');modal.setAttribute('aria-hidden','true');doc.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  $$('[data-open]').forEach(function(b){b.addEventListener('click',openM)});
+  $('#mClose').addEventListener('click',closeM);
+  modal.addEventListener('mousedown',function(e){if(e.target===modal)closeM()});
+  doc.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(modal.classList.contains('open'))closeM();else if(mnav.classList.contains('open'))menu(false)}
+    if(e.key==='Tab'&&modal.classList.contains('open')){
+      var f=$$('button,input,select,a[href]',modal).filter(function(x){return !x.disabled});
+      var first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&doc.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&doc.activeElement===last){e.preventDefault();first.focus()}
+    }
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); /* макет: ничего не отправляется */
+    note.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
